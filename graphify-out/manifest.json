@@ -48,27 +48,27 @@
     "semantic_hash": ""
   },
   "api/serializers.py": {
-    "mtime": 1793864510.8359585,
-    "seen": 1793872712.448735,
-    "ast_hash": "e9dee036314ea6139dd5353d3bb28f9e",
+    "mtime": 1793959039.1238678,
+    "seen": 1793960866.182105,
+    "ast_hash": "d2801a4f893beaac0cae0741d797ed85",
     "semantic_hash": ""
   },
   "api/tests.py": {
-    "mtime": 1793864632.8162434,
-    "seen": 1793872712.448736,
-    "ast_hash": "b59903a9bc1711346801db64b40ef19d",
+    "mtime": 1793959039.1315866,
+    "seen": 1793960866.182106,
+    "ast_hash": "3b588f2b6c910b16a55d7b2f47a193c4",
     "semantic_hash": ""
   },
   "api/urls.py": {
-    "mtime": 1793631294.6934679,
-    "seen": 1793631534.777858,
-    "ast_hash": "50a3a39d34acdbb6b267e39998f1e2ae",
+    "mtime": 1793959039.1251266,
+    "seen": 1793960866.182107,
+    "ast_hash": "356855f350f6c9d7dc3e9a953e85773f",
     "semantic_hash": ""
   },
   "api/views.py": {
-    "mtime": 1793864555.7066922,
-    "seen": 1793872712.448737,
-    "ast_hash": "54f9ba880982fdf3a4333f5b0ce9a8ff",
+    "mtime": 1793959039.1246686,
+    "seen": 1793960866.182107,
+    "ast_hash": "a3f7980232e7a772f27b140148bf0e9a",
     "semantic_hash": ""
   },
   "eduaccess_backend/__init__.py": {
@@ -192,15 +192,15 @@
     "semantic_hash": ""
   },
   "api/permissions.py": {
-    "mtime": 1793684786.1471744,
-    "seen": 1793688640.9233532,
-    "ast_hash": "f24c54b7e6b27752e119f98319219fe9",
+    "mtime": 1793959039.122638,
+    "seen": 1793960866.182105,
+    "ast_hash": "c4b9cecf588a9d119b1b64661ca08cd3",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
-    "mtime": 1793864724.0523124,
-    "seen": 1793872712.4487512,
-    "ast_hash": "9e354f8394c6af51c8bc2affc3ca07cc",
+    "mtime": 1793959773.720138,
+    "seen": 1793960866.1821198,
+    "ast_hash": "ff706859b10241f3bd89f5d135efe33d",
     "semantic_hash": ""
   },
   ".github/workflows/ci.yml": {
@@ -258,9 +258,9 @@
     "semantic_hash": ""
   },
   "api/forms.py": {
-    "mtime": 1793684786.146363,
-    "seen": 1793688640.923328,
-    "ast_hash": "336607a974e7017265964c6e58921780",
+    "mtime": 1793959039.1232593,
+    "seen": 1793960866.182088,
+    "ast_hash": "40bcccbc93329c6369b870a76bae8671",
     "semantic_hash": ""
   },
   "api/migrations/0005_signup_fields.py": {

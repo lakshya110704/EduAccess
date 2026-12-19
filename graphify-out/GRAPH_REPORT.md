@@ -1,17 +1,17 @@
-# Graph Report - EduAccess  (2026-11-05)
+# Graph Report - EduAccess  (2026-11-06)
 
 ## Corpus Check
-- 44 files · ~302,698 words
+- 44 files · ~303,527 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 14 file(s) not represented in the graph (top: (none) 7, .example 2, .css 2)
 
 ## Summary
-- 581 nodes · 1029 edges · 39 communities (23 shown, 16 thin omitted)
-- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 107 edges (avg confidence: 0.92)
+- 633 nodes · 1087 edges · 53 communities (24 shown, 29 thin omitted)
+- Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 76 edges (avg confidence: 0.9)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8be6939a`
+- Built from commit: `b9a5f97c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,8 +19,8 @@
 - views.py
 - biome.json
 - Frontend Templates & Flows
-- Project Config & Entrypoints
 - CustomUser
+- SignupTests
 - script.js
 - PageTests
 - django_db
@@ -41,37 +41,50 @@
 - AppointmentSerializer
 - ProfessorViewSet
 - permissions.py
-- AppointmentUpdateSerializer
+- tests.py
 - go.js
-- FacultyBlock
 - models.py
+- Appointment
+- django_conf
 - OpenTimeViewSet
 - CustomUserAdmin
+- login_view
+- .setUp
+- AppointmentAccessTests
+- OpenTimeTests
+- CabinApiTests
+- DirectionsTests
+- IsProfessor
+- 0007_appointment_slots.py
+- 0009_structured_cabin.py
+- 0001_initial.py
+- NotificationSerializer
 - AppointmentViewSet
+- DashboardLayoutTests
 
 ## God Nodes (most connected - your core abstractions)
-1. `CustomUser` - 32 edges
-2. `BaseTestCase` - 24 edges
-3. `Appointment` - 19 edges
-4. `StatusNoteTests` - 18 edges
-5. `Notification` - 17 edges
-6. `api()` - 17 edges
-7. `FacultyBlock` - 16 edges
-8. `CabinGateTests` - 16 edges
-9. `PageTests` - 15 edges
-10. `AcademicBlock` - 14 edges
+1. `BaseTestCase` - 24 edges
+2. `CustomUser` - 21 edges
+3. `api()` - 17 edges
+4. `StatusNoteTests` - 16 edges
+5. `PageTests` - 15 edges
+6. `SignupForm` - 14 edges
+7. `CabinGateTests` - 14 edges
+8. `SignupApiTests` - 14 edges
+9. `el()` - 14 edges
+10. `loadAppointments()` - 14 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `Manage Appointments table (Student, Time, Action columns; empty)` --shares_data_with--> `Appointment`  [INFERRED]
   frontend/static/assets/professor.png → api/models.py
 - `Layout` --references--> `SignupForm`  [INFERRED]
   CLAUDE.md → api/forms.py
-- `Layout` --references--> `Appointment`  [INFERRED]
-  CLAUDE.md → api/models.py
 - `Layout` --references--> `CustomUser`  [INFERRED]
   CLAUDE.md → api/models.py
-- `Layout` --references--> `Notification`  [INFERRED]
-  CLAUDE.md → api/models.py
+- `Layout` --references--> `role_required()`  [INFERRED]
+  CLAUDE.md → api/permissions.py
+- `Layout` --references--> `api()`  [INFERRED]
+  CLAUDE.md → frontend/static/script.js
 
 ## Import Cycles
 - None detected.
@@ -80,10 +93,10 @@
 - **Student Dashboard Features** — frontend_templates_student_dashboard_availability_section, frontend_templates_student_dashboard_locator_section, frontend_templates_student_dashboard_appointment_section, frontend_templates_student_dashboard_notifications_section [EXTRACTED 1.00]
 - **Role-Based UI Templates** — frontend_templates_login, frontend_templates_student_dashboard, frontend_templates_professor_dashboard [INFERRED 0.85]
 
-## Communities (39 total, 16 thin omitted)
+## Communities (53 total, 29 thin omitted)
 
 ### Community 0 - "views.py"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (8): role_required(), decorator(), _cabin_form(), logout_view(), professor_cabin(), professor_dashboard(), signup_done(), student_dashboard()
 
 ### Community 1 - "biome.json"
@@ -94,29 +107,25 @@ Nodes (15): files, includes, formatter, enabled, indentStyle, indentWidth, lineW
 Cohesion: 0.11
 Nodes (22): Login Page, Login Form (username, password, role), Professor Dashboard Page, Manage Appointments Table, Update Availability Section, Student Dashboard Page, Book Appointment Section, Professor Availability Table (+14 more)
 
-### Community 3 - "Project Config & Entrypoints"
-Cohesion: 0.09
-Nodes (10): Admin site, CI, Commits, Dependencies, Deployment (homelab), EduAccess, graphify, Linting and formatting (+2 more)
-
-### Community 4 - "CustomUser"
-Cohesion: 0.10
-Nodes (7): Command, CustomUser, Meta, SignupTests, Professor Dashboard screenshot (EduAccess), Update Availability radio group (Free/Busy/Unavailable), Manage Appointments table (Student, Time, Action columns; empty)
+### Community 3 - "CustomUser"
+Cohesion: 0.05
+Nodes (22): CustomUser, Meta, format_cabin(), MyProfessor, Meta, parse_cabin(), go_view(), Accounts and sign-up (+14 more)
 
 ### Community 5 - "script.js"
 Cohesion: 0.13
 Nodes (45): Student Dashboard screenshot (Welcome, Student) with frosted-glass cards over blurred campus building background, Book Appointment form (professor select, time slot datetime, Submit), Cabin Locator section (professor name input + Find Cabin button), Notifications section (empty), Professor Availability table (Professor Ashish: Free), actionButton(), addOpenTime(), api() (+37 more)
 
 ### Community 6 - "PageTests"
-Cohesion: 0.09
-Nodes (12): CabinLocationTests, make_user(), PageTests, login_view(), fail(), _wrong_role_message(), Username and Password fields with icons, EduAccess logo and title branding (+4 more)
+Cohesion: 0.10
+Nodes (3): make_user(), PageTests, SignupApiTests
 
 ### Community 7 - "django_db"
-Cohesion: 0.06
-Nodes (14): Migration, Migration, Migration, Migration, Migration, Migration, Migration, Migration (+6 more)
+Cohesion: 0.15
+Nodes (5): Migration, Migration, Migration, Migration, Migration
 
 ### Community 10 - "BaseTestCase"
-Cohesion: 0.06
-Nodes (8): AdminSeparationTests, AppointmentReasonTests, BaseTestCase, BookingRuleTests, BookingTests, DashboardLayoutTests, NotificationTests, ThemeAndSwitchTests
+Cohesion: 0.11
+Nodes (3): AppointmentReasonTests, BookingRuleTests, BookingTests
 
 ### Community 15 - "signup.js"
 Cohesion: 0.40
@@ -126,73 +135,81 @@ Nodes (3): collegeId, email, form
 Cohesion: 0.20
 Nodes (9): description, devDependencies, @biomejs/biome, name, private, scripts, format, lint (+1 more)
 
-### Community 20 - "CabinGateTests"
-Cohesion: 0.07
-Nodes (3): AdminUserCreationTests, CabinGateTests, DirectionsTests
-
 ### Community 22 - "SignupForm"
-Cohesion: 0.22
-Nodes (3): SignupForm, Meta, signup_view()
+Cohesion: 0.06
+Nodes (12): CabinForm, SignupForm, Meta, MeSerializer, Meta, _form_data(), _form_errors(), MeView (+4 more)
 
 ### Community 23 - "OpenTime"
-Cohesion: 0.16
-Nodes (5): OpenTime, Meta, _check_quarter_hour(), OpenTimeSerializer, Meta
+Cohesion: 0.12
+Nodes (7): OpenTime, Meta, AppointmentUpdateSerializer, Meta, _check_quarter_hour(), FacultyBlockOptionSerializer, Meta
 
 ### Community 24 - "role-switch.js"
 Cohesion: 0.33
 Nodes (3): ICONS, radios, serverChoseRole
 
-### Community 25 - "StatusNoteTests"
-Cohesion: 0.15
-Nodes (4): MyProfessor, Meta, StatusNoteTests, API
-
 ### Community 26 - ".as_user"
-Cohesion: 0.09
-Nodes (5): AppointmentAccessTests, MeTests, MyProfessorTests, OpenTimeTests, ProfessorDirectoryTests
+Cohesion: 0.16
+Nodes (3): MeTests, MyProfessorTests, ProfessorDirectoryTests
 
 ### Community 28 - "ProfessorViewSet"
-Cohesion: 0.09
-Nodes (7): MeSerializer, Meta, ProfessorSerializer, Meta, status_note_data(), professor_search(), ProfessorViewSet
+Cohesion: 0.13
+Nodes (5): ProfessorSerializer, Meta, status_note_data(), professor_search(), ProfessorViewSet
 
-### Community 29 - "permissions.py"
-Cohesion: 0.17
-Nodes (4): dashboard_for(), IsAppointmentParticipant, ProfessorHasCabin, Layout
+### Community 30 - "tests.py"
+Cohesion: 0.12
+Nodes (5): AdminSeparationTests, BaseTestCase, CabinLocationTests, NotificationTests, ThemeAndSwitchTests
 
-### Community 32 - "FacultyBlock"
-Cohesion: 0.10
-Nodes (9): CabinForm, AcademicBlock, Meta, FacultyBlock, Meta, format_cabin(), parse_cabin(), go_view() (+1 more)
+### Community 33 - "Appointment"
+Cohesion: 0.25
+Nodes (4): Appointment, Notification, IsAppointmentParticipant, Layout
 
-### Community 33 - "models.py"
-Cohesion: 0.17
-Nodes (6): FacultyBlockInline, Appointment, Notification, NotificationSerializer, Meta, NotificationViewSet
+### Community 34 - "django_conf"
+Cohesion: 0.14
+Nodes (6): Command, Migration, Migration, Migration, Migration, Migration
+
+### Community 35 - "OpenTimeViewSet"
+Cohesion: 0.29
+Nodes (3): OpenTimeSerializer, Meta, OpenTimeViewSet
 
 ### Community 36 - "CustomUserAdmin"
-Cohesion: 0.20
-Nodes (3): AcademicBlockAdmin, AppointmentAdmin, CustomUserAdmin
+Cohesion: 0.12
+Nodes (6): AcademicBlockAdmin, AppointmentAdmin, CustomUserAdmin, FacultyBlockInline, FacultyBlock, Meta
+
+### Community 37 - "login_view"
+Cohesion: 0.15
+Nodes (10): CsrfForAnonymous, login_view(), fail(), _wrong_role_message(), Username and Password fields with icons, EduAccess logo and title branding, Frosted-glass login card over blurred campus background, Teal Login button (+2 more)
+
+### Community 44 - "IsProfessor"
+Cohesion: 0.29
+Nodes (4): IsProfessor, CampusBlockSerializer, Meta, CampusBlocksView
+
+### Community 48 - "NotificationSerializer"
+Cohesion: 0.50
+Nodes (3): NotificationSerializer, Meta, NotificationViewSet
 
 ### Community 49 - "AppointmentViewSet"
-Cohesion: 0.29
+Cohesion: 0.26
 Nodes (4): AppointmentViewSet, _name(), _reason(), _when()
 
 ## Knowledge Gaps
 - **11 isolated node(s):** `@biomejs/biome`, `Neoclassical university building with golden dome, palm-lined lawn, blue sky`, `Campus Background Photo (domed administrative building)`, `Django`, `gunicorn + whitenoise (deployment)` (+6 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 228 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **16 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 247 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **29 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Layout` connect `permissions.py` to `views.py`, `models.py`, `Project Config & Entrypoints`, `CustomUser`, `script.js`, `SignupForm`?**
-  _High betweenness centrality (0.221) - this node is a cross-community bridge._
-- **Are the 17 inferred relationships involving `CustomUser` (e.g. with `CustomUserAdmin` and `SignupForm`) actually correct?**
-  _`CustomUser` has 17 INFERRED edges - model-reasoned connections that need verification._
+- **Why does `Layout` connect `Appointment` to `views.py`, `CustomUser`, `script.js`, `SignupForm`?**
+  _High betweenness centrality (0.199) - this node is a cross-community bridge._
+- **Are the 6 inferred relationships involving `CustomUser` (e.g. with `CustomUserAdmin` and `Command`) actually correct?**
+  _`CustomUser` has 6 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `@biomejs/biome`, `Neoclassical university building with golden dome, palm-lined lawn, blue sky`, `Campus Background Photo (domed administrative building)` to the rest of the system?**
   _11 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `views.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.1076923076923077 - nodes in this community are weakly interconnected._
-- **Why does `CustomUser` connect `CustomUser` to `FacultyBlock`, `models.py`, `views.py`, `CustomUserAdmin`, `PageTests`, `BaseTestCase`, `CabinGateTests`, `SignupForm`, `StatusNoteTests`, `ProfessorViewSet`, `permissions.py`?**
-  _High betweenness centrality (0.191) - this node is a cross-community bridge._
-- **Are the 11 inferred relationships involving `Appointment` (e.g. with `AppointmentSerializer` and `AppointmentUpdateSerializer`) actually correct?**
-  _`Appointment` has 11 INFERRED edges - model-reasoned connections that need verification._
+  _Cohesion score 0.10256410256410256 - nodes in this community are weakly interconnected._
+- **Why does `api()` connect `script.js` to `Appointment`?**
+  _High betweenness centrality (0.179) - this node is a cross-community bridge._
 - **Should `biome.json` be split into smaller, more focused modules?**
   _Cohesion score 0.125 - nodes in this community are weakly interconnected._
+- **Why does `CustomUser` connect `CustomUser` to `models.py`, `views.py`, `django_conf`, `Appointment`, `CustomUserAdmin`, `OpenTime`, `tests.py`?**
+  _High betweenness centrality (0.130) - this node is a cross-community bridge._

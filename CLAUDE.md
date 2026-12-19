@@ -157,14 +157,14 @@ Tests: `DB_ENGINE=sqlite DJANGO_DEBUG=True python manage.py test api`
   commit). Its `.env` (from `.env.production.example`) lives only on the homelab.
 - **Automatic deploys:** the `deploy` job in `ci.yml` runs on pushes to `main` after `lint` and `test` pass.
   It joins the tailnet as an ephemeral `tag:ci` node (Tailscale OAuth client; secrets `TS_OAUTH_CLIENT_ID`,
-  `TS_OAUTH_SECRET`) and SSHes to `homelab@homelab.tail2734e7.ts.net` with a deploy-only key
+  `TS_OAUTH_SECRET`) and SSHes to `homelab@homelab.tail111cf4.ts.net` with a deploy-only key
   (`DEPLOY_SSH_KEY`, host key pinned in `DEPLOY_KNOWN_HOSTS`). On the homelab that key is
   `restrict,command="…/deploy/deploy.sh"` in `authorized_keys`, so it can only run `deploy/deploy.sh <sha>`:
   the sha must be on `origin/main`; it checks out, `docker compose up -d --build`, and waits for `/healthz/`.
 - Tailscale policy: `tag:ci` may reach only `homelab:22` (policy `tests` enforce this); people's devices use
   `autogroup:member`, never `*`, so tagged nodes stay restricted.
 - Manual deploy of a commit: `ssh homelab '~/eduaccess/deploy/deploy.sh <full-sha>'`.
-- Access is via Tailscale HTTPS on `homelab.tail2734e7.ts.net` (tailnet devices only), so production's
+- Access is via Tailscale HTTPS on `homelab.tail111cf4.ts.net` (tailnet devices only), so production's
   HTTPS-only cookies work. Nothing is exposed to the LAN or internet.
 
 ## Commits

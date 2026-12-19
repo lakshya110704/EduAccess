@@ -106,4 +106,4 @@ jobs:
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
           # The homelab's authorized_keys forces deploy/deploy.sh; the "command" sent here is only the hash.
           ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
-            homelab@homelab.tail2734e7.ts.net "$GITHUB_SHA"
+            homelab@homelab.tail111cf4.ts.net "$GITHUB_SHA"
